@@ -7,7 +7,6 @@ import os
 from quart import Quart, render_template
 from quart_cors import cors
 
-from app.api import api_bp
 from app.bot import bot_blueprint
 from app.config import settings
 from app.logger import log
@@ -42,7 +41,6 @@ def create_app() -> Quart:
     # Register blueprints
     app.register_blueprint(bot_blueprint, url_prefix="/bot")
     app.register_blueprint(site_blueprint, url_prefix="/site")
-    app.register_blueprint(api_bp)
 
     @app.errorhandler(404)
     async def page_not_found(_):

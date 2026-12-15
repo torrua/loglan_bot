@@ -30,7 +30,7 @@ async def send_message_by_key(user_request: str, user_id: int) -> None:
     """Finds words by foreign language key and sends formatted message."""
     words_found = await translation_by_key(
         request=user_request.lower(),
-        language=EN,
+        language=None,
     )
     reply = f"<b>{user_request}:</b>\n\n{words_found}"
 
