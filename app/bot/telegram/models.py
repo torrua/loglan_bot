@@ -31,10 +31,10 @@ def export(definition: Definition) -> str:
     return f"{d_usage}{grammar} {d_body}{d_case_tags}".strip()
 
 
-def format_affixes(word: Word) -> str:
+def format_djifoa(word: Word) -> str:
     """Format short affix names (djifoa) in parentheses."""
-    if word.affixes:
-        return f" ({' '.join([w.name for w in word.affixes if w])})"
+    if word.djifoa:
+        return f" ({' '.join([w.name for w in word.djifoa if w])})"
     return ""
 
 
@@ -70,7 +70,7 @@ def format_definitions(word: Word) -> str:
 
 def export_as_str(word: Word) -> str:
     """Convert word's data to a full string formatted for Telegram."""
-    w_affixes = format_affixes(word)
+    w_affixes = format_djifoa(word)
     w_match = f"{word.match} " if word.match else ""
     w_year = format_year(word)
     w_orig = format_origin(word)

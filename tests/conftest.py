@@ -57,7 +57,7 @@ def mock_word():
 
     affix_mock = MagicMock()
     affix_mock.name = "kli"
-    word.affixes = [affix_mock]
+    word.djifoa = [affix_mock]
     word.parents = []
     word.complexes = []
 

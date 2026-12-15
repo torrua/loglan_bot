@@ -106,7 +106,7 @@ class WordKeyboard:
     def keyboard_data(self, action: str, slice_start: int = 0) -> Any:
         items_dict = {
             "p": self.word.parents,
-            "d": self.word.affixes,
+            "d": self.word.djifoa,
             "c": self.word.complexes,
         }
 
@@ -143,8 +143,8 @@ class WordKeyboard:
                 else f"{show_text} Parent"
             ),
             "d": (
-                f"{show_text} Djifoa ({len(self.word.affixes)})"
-                if len(self.word.affixes)
+                f"{show_text} Djifoa ({len(self.word.djifoa)})"
+                if len(self.word.djifoa)
                 else f"{show_text} Djifoa"
             ),
             "c": (
@@ -170,7 +170,7 @@ class WordKeyboard:
         items_type = action[0]
         items = {
             "p": self.word.parents,
-            "d": self.word.affixes,
+            "d": self.word.djifoa,
             "c": self.word.complexes,
         }
 

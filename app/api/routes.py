@@ -6,7 +6,7 @@ import datetime
 import re
 from typing import Any
 
-from loglan_core import Author, BaseSelector, Definition, Event, Key, Setting, Type, Word
+from loglan_core import Author, Definition, Event, Key, Setting, Type, Word
 from quart import g, jsonify, request
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
@@ -40,22 +40,18 @@ def split_grammar(g_val: str | None) -> tuple[int | None, str | None]:
     return slots, code
 
 
-def parse_year(year_val: Any) -> datetime.date | None:
-    """Parse string/int year into date object."""
+def parse_year(year_val: Any) -> int | None:
+    """Parse string/int year into integer year."""
     if not year_val:
         return None
     y_str = str(year_val).strip()
     if y_str.startswith("'") and len(y_str) == 3 and y_str[1:].isdigit():
         yy = int(y_str[1:])
-        full_y = 1900 + yy if yy >= 50 else 2000 + yy
-        return datetime.date(full_y, 1, 1)
+        return 1900 + yy if yy >= 50 else 2000 + yy
     if y_str.isdigit() and len(y_str) == 4:
-        return datetime.date(int(y_str), 1, 1)
-    if len(y_str) >= 10:
-        try:
-            return datetime.date.fromisoformat(y_str[:10])
-        except ValueError:
-            return None
+        return int(y_str)
+    if len(y_str) >= 4 and y_str[:4].isdigit():
+        return int(y_str[:4])
     return None
 
 
@@ -315,7 +311,7 @@ async def get_types():
 async def get_events():
     """Retrieve all dictionary editions and events."""
     async with async_session_maker() as session:
-        events = await BaseSelector(model=Event).all_async(session)
+        events = (await session.scalars(select(Event))).all()
         return jsonify([serialize_event(e) for e in events])
 
 

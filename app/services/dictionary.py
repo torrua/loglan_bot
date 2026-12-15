@@ -5,7 +5,8 @@ from __future__ import annotations
 from collections import OrderedDict
 from typing import TYPE_CHECKING, Any, cast
 
-from loglan_core import BaseSelector, Definition, DefinitionSelector, Event, Word, WordSelector
+from loglan_core import Definition, Event, Word
+from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 
 from app.engine import async_session_maker
@@ -67,13 +68,15 @@ class DictionaryService:
             return cached
 
         async with async_session_maker() as session:
-            selector = (
-                WordSelector(case_sensitive=case_sensitive).with_relationships().by_name(name=name)
+            stmt = (
+                select(Word)
+                .options(*Word.eager_options())
+                .where(Word.by_name(name=name, case_sensitive=case_sensitive))
             )
             if event_id is not None:
-                selector = selector.by_event(event_id=event_id)
+                stmt = stmt.where(Word.by_event(event_id))
 
-            words = await selector.all_async(session, unique=True)
+            words = (await session.scalars(stmt)).unique().all()
             result: Sequence[Word] = words or []
             cls._words_by_name_cache.set(cache_key, result)
             return result
@@ -85,9 +88,12 @@ class DictionaryService:
             return cached
 
         async with async_session_maker() as session:
-            word = await (
-                WordSelector().filter_by(id=word_id).with_relationships().scalar_async(session)
+            stmt = (
+                select(Word)
+                .options(*Word.eager_options())
+                .where(Word.id == word_id)
             )
+            word = await session.scalar(stmt)
             if word is not None:
                 cls._word_by_id_cache.set(word_id, word)
             return cast(Word | None, word)
@@ -106,20 +112,23 @@ class DictionaryService:
             return cached
 
         async with async_session_maker() as session:
-            selector = (
-                DefinitionSelector(case_sensitive=case_sensitive)
-                .with_relationships("source_word")
-                .by_key(key=key, language=language)
+            stmt = (
+                select(Definition)
+                .options(
+                    joinedload(Definition.source_word).joinedload(Word.type),
+                )
+                .where(
+                    Definition.by_key(
+                        key=key,
+                        language=language,
+                        case_sensitive=case_sensitive,
+                    )
+                )
             )
-            # Ensure source_word.type is also eagerly loaded
-            selector._statement = selector.statement.options(
-                joinedload(Definition.source_word).joinedload(Word.type)
-            )
-
             if event_id is not None:
-                selector = selector.by_event(event_id=event_id)
+                stmt = stmt.where(Definition.by_event(event_id))
 
-            definitions = await selector.all_async(session, unique=True)
+            definitions = (await session.scalars(stmt)).unique().all()
             result: Sequence[Definition] = definitions or []
             cls._definitions_by_key_cache.set(cache_key, result)
             return result
@@ -131,6 +140,6 @@ class DictionaryService:
             return cls._events_cache
 
         async with async_session_maker() as session:
-            events = await BaseSelector(model=Event).all_async(session)
+            events = (await session.scalars(select(Event))).all()
             cls._events_cache = {int(event.id): event.name for event in reversed(events)}
             return cls._events_cache

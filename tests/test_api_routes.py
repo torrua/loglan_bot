@@ -112,9 +112,13 @@ async def test_api_events(test_client):
     mock_event.annotation = "Ann"
     mock_event.suffix = ""
 
-    with patch("app.api.routes.BaseSelector") as mock_selector_cls:
-        instance = mock_selector_cls.return_value
-        instance.all_async = AsyncMock(return_value=[mock_event])
+    mock_session = AsyncMock()
+    mock_scalars = MagicMock()
+    mock_scalars.all.return_value = [mock_event]
+    mock_session.scalars.return_value = mock_scalars
+
+    with patch("app.api.routes.async_session_maker") as mock_maker:
+        mock_maker.return_value.__aenter__.return_value = mock_session
 
         res = await test_client.get("/api/v1/events")
         assert res.status_code == 200
@@ -173,7 +177,6 @@ async def test_api_authors(test_client):
 @pytest.mark.asyncio
 async def test_api_word_detail_found(test_client, mock_word):
     mock_word.definitions = []
-    mock_word.djifoa = None
     mock_word.spellings = []
     mock_word.complexes = []
     mock_word.parents = []
