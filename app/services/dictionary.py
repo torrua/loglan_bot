@@ -88,11 +88,7 @@ class DictionaryService:
             return cached
 
         async with async_session_maker() as session:
-            stmt = (
-                select(Word)
-                .options(*Word.eager_options())
-                .where(Word.id == word_id)
-            )
+            stmt = select(Word).options(*Word.eager_options()).where(Word.id == word_id)
             word = await session.scalar(stmt)
             if word is not None:
                 cls._word_by_id_cache.set(word_id, word)

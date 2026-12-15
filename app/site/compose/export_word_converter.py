@@ -62,9 +62,7 @@ class ExportWordConverter:
         Returns:
             str: A string with the names of the complexes separated by a vertical bar.
         """
-        return " | ".join(
-            cpx.name for cpx in self.word.derivatives if cpx.type.group == "Cpx"
-        )
+        return " | ".join(cpx.name for cpx in self.word.derivatives if cpx.type.group == "Cpx")
 
     @property
     def e_affixes(self) -> str:
@@ -75,9 +73,7 @@ class ExportWordConverter:
             str: A string containing all affixes of the word with hyphens removed.
         """
         return " ".join(
-            afx.name.replace("-", "")
-            for afx in self.word.derivatives
-            if afx.type.type_x == "Affix"
+            afx.name.replace("-", "") for afx in self.word.derivatives if afx.type.type_x == "Affix"
         ).strip()
 
     @property
