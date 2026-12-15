@@ -40,7 +40,10 @@ def format_djifoa(word: Word) -> str:
 
 def format_year(word: Word) -> str:
     """Format 2-digit year."""
-    return f"'{str(word.year.year)[-2:]} " if word.year else ""
+    if not word.year:
+        return ""
+    year_val = word.year.year if hasattr(word.year, "year") else word.year
+    return f"'{str(year_val)[-2:]} "
 
 
 def format_origin(word: Word) -> str:
