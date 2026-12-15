@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 from app.bot.telegram.bot import bot
 from app.bot.telegram.constants import (
     ADMIN,
-    EN,
     MESSAGE_NOT_FOUND,
     MESSAGE_SPECIFY_ENGLISH_WORD,
     MESSAGE_SPECIFY_LOGLAN_WORD,

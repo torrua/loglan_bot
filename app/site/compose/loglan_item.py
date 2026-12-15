@@ -6,10 +6,9 @@ from collections.abc import Iterator, Sequence
 from itertools import groupby
 from typing import TYPE_CHECKING
 
-from app.site.compose.export_word_converter import ExportWordConverter
-
 from app.site.compose import DEFAULT_HTML_STYLE, Item
 from app.site.compose.definition_formatter import DefinitionFormatter
+from app.site.compose.export_word_converter import ExportWordConverter
 
 if TYPE_CHECKING:
     from loglan_core import Definition, Word
