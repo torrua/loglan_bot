@@ -43,9 +43,8 @@ class Settings:
     webhook_host: str | None
     admin_notify_queries: bool
 
-    # Database
-    database_url: str
-    sql_echo: bool
+    # API Backend
+    api_url: str
 
     # UI / Language Defaults
     default_style: str
@@ -68,12 +67,7 @@ class Settings:
             webhook_host = webhook_host.strip()
         admin_notify_queries = _str_to_bool(os.getenv("ADMIN_NOTIFY_QUERIES"), default=True)
 
-        db_url = os.getenv("LOD_DATABASE_URL", "").strip()
-        if not db_url:
-            # Fallback for local development or testing if needed
-            db_url = "sqlite+aiosqlite:///:memory:"
-
-        sql_echo = _str_to_bool(os.getenv("SQL_REQUESTS_ECHO"), default=False)
+        api_url = os.getenv("LOD_API_URL", "https://api.logli.rutma.top").strip().rstrip("/")
 
         default_style = os.getenv("DEFAULT_STYLE", "ultra").strip()
         default_search_language = os.getenv("DEFAULT_SEARCH_LANGUAGE", "log").strip()
@@ -90,8 +84,7 @@ class Settings:
             webhook_secret=webhook_secret,
             webhook_host=webhook_host,
             admin_notify_queries=admin_notify_queries,
-            database_url=db_url,
-            sql_echo=sql_echo,
+            api_url=api_url,
             default_style=default_style,
             default_search_language=default_search_language,
             default_html_style=default_html_style,

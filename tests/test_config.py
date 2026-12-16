@@ -44,7 +44,7 @@ def test_settings_custom():
         "DEFAULT_STYLE": "normal",
         "PORT": "9000",
         "DEBUG": "true",
-        "LOD_DATABASE_URL": "postgresql+asyncpg://user:pass@host/db",
+        "LOD_API_URL": "https://api.logli.rutma.top/",
     }
     with patch.dict(os.environ, custom_env, clear=True):
         s = Settings.load_from_env()
@@ -53,4 +53,4 @@ def test_settings_custom():
         assert s.default_style == "normal"
         assert s.port == 9000
         assert s.debug is True
-        assert s.database_url == "postgresql+asyncpg://user:pass@host/db"
+        assert s.api_url == "https://api.logli.rutma.top"

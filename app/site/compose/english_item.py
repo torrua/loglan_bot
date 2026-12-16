@@ -9,7 +9,7 @@ from app.site.compose import DEFAULT_HTML_STYLE, Item
 from app.site.compose.definition_formatter import DefinitionFormatter
 
 if TYPE_CHECKING:
-    from loglan_core import Definition
+    from app.services.models import DefinitionDTO as Definition
 
 
 class EnglishItem(Item):

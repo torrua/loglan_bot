@@ -10,6 +10,8 @@ from quart_cors import cors
 from app.bot import bot_blueprint
 from app.config import settings
 from app.logger import log
+from app.services.dictionary import DictionaryService
+from app.site.client import site_client
 from app.site.routes import site_blueprint
 
 
@@ -56,6 +58,11 @@ def create_app() -> Quart:
     async def index():
         """Root landing page."""
         return await render_template("index.html")
+
+    @app.after_serving
+    async def shutdown() -> None:
+        await DictionaryService.close()
+        await site_client.close()
 
     return app
 

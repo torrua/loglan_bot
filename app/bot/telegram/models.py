@@ -8,7 +8,8 @@ from typing import TYPE_CHECKING
 from app.services.dictionary import DictionaryService
 
 if TYPE_CHECKING:
-    from loglan_core import Definition, Word
+    from app.services.models import DefinitionDTO as Definition
+    from app.services.models import WordDTO as Word
 
 
 def export(definition: Definition) -> str:

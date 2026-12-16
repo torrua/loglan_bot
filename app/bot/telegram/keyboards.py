@@ -18,7 +18,7 @@ from app.bot.telegram.variables import (
 )
 
 if TYPE_CHECKING:
-    from loglan_core import Word
+    from app.services.models import WordDTO as Word
 
 
 def get_delimiter(number_of_items: int) -> int:

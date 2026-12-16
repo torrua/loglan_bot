@@ -4,7 +4,7 @@ This module contains ExportWordConverter for Word model of LOD.
 
 from typing import Any
 
-from loglan_core.word import BaseWord
+from app.services.models import WordDTO as BaseWord
 
 
 class ExportWordConverter:

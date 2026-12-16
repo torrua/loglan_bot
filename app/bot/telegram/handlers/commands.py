@@ -21,7 +21,7 @@ from app.logger import log
 from app.services.dictionary import DictionaryService
 
 if TYPE_CHECKING:
-    from loglan_core import Word
+    from app.services.models import WordDTO as Word
 
 
 @logging_time

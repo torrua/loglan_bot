@@ -6,7 +6,7 @@ import re
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from loglan_core import Definition
+    from app.services.models import DefinitionDTO as Definition
 
 
 class DefinitionFormatter:

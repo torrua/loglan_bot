@@ -11,7 +11,8 @@ from app.site.compose.definition_formatter import DefinitionFormatter
 from app.site.compose.export_word_converter import ExportWordConverter
 
 if TYPE_CHECKING:
-    from loglan_core import Definition, Word
+    from app.services.models import DefinitionDTO as Definition
+    from app.services.models import WordDTO as Word
 
 
 class Meaning(Item):
