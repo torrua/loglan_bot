@@ -28,9 +28,9 @@ async def test_bot_host_index_route(test_client):
     with patch("app.main.bot.get_me", AsyncMock(return_value=me)):
         response = await test_client.get("/", headers={"Host": "bot.logli.rutma.top"})
         assert response.status_code == 200
-        body = await response.get_data(as_text=True)
-        assert "@LoglanBot" in body
-        assert "12345" in body
+        data = await response.get_json()
+        assert data["username"] == "LoglanBot"
+        assert data["id"] == 12345
 
 
 @pytest.mark.asyncio

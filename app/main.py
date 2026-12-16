@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import html
 import os
 from typing import Any
 
@@ -59,22 +58,10 @@ def create_app() -> Quart:
     @app.route("/", methods=["GET"])
     @app.route("/index")
     async def index():
-        """Root landing page (or minimal bot info when accessed via bot.* host)."""
+        """Root landing page (or JSON bot info from getMe when accessed via bot.* host)."""
         host = (request.headers.get("X-Forwarded-Host") or request.host or "").split(":")[0].lower()
         if host.startswith("bot."):
-            info = await _get_bot_info()
-            if "application/json" in request.headers.get("Accept", ""):
-                return jsonify(info)
-            uname = html.escape(str(info.get("username") or ""))
-            name = html.escape(str(info.get("first_name") or "Loglan Bot"))
-            bot_id = html.escape(str(info.get("id") or ""))
-            link = f'<p><a href="https://t.me/{uname}">@{uname}</a></p>' if uname else ""
-            return (
-                f"<!doctype html><html><head><meta charset='utf-8'><title>{name}</title></head>"
-                "<body style='font-family:system-ui,sans-serif;max-width:480px;margin:3rem auto;padding:1rem'>"
-                f"<h1>{name}</h1>{link}<p>ID: <code>{bot_id}</code></p><p>Status: ok (webhook)</p>"
-                "</body></html>"
-            )
+            return jsonify(await _get_bot_info())
         return await render_template("index.html")
 
     @app.after_serving
