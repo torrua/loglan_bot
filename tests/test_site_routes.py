@@ -15,6 +15,25 @@ async def test_index_route(test_client):
 
 
 @pytest.mark.asyncio
+async def test_bot_host_index_route(test_client):
+    from types import SimpleNamespace
+
+    me = SimpleNamespace(
+        id=12345,
+        username="LoglanBot",
+        first_name="Loglan Dictionary",
+        can_join_groups=True,
+        supports_inline_queries=False,
+    )
+    with patch("app.main.bot.get_me", AsyncMock(return_value=me)):
+        response = await test_client.get("/", headers={"Host": "bot.logli.rutma.top"})
+        assert response.status_code == 200
+        body = await response.get_data(as_text=True)
+        assert "@LoglanBot" in body
+        assert "12345" in body
+
+
+@pytest.mark.asyncio
 async def test_home_route(test_client):
     response = await test_client.get("/site/home")
     assert response.status_code == 200
