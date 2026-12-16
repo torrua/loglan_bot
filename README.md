@@ -7,7 +7,7 @@
 
 Async service providing a **Telegram Bot** ([@LoglanBot](http://t.me/LoglanBot)) and **Web Dictionary** for the Loglan constructed language.
 
-Built with **Python 3.12+**, **Quart**, **Hypercorn**, **SQLAlchemy 2.0 (AsyncIO)**, **Loglan-Core**, and **pyTelegramBotAPI**.
+Built with **Python 3.13+**, **Quart**, **Hypercorn**, **aiohttp**, and **pyTelegramBotAPI**, querying dictionary data via **loglan_api v2**.
 
 ---
 
@@ -28,8 +28,8 @@ Built with **Python 3.12+**, **Quart**, **Hypercorn**, **SQLAlchemy 2.0 (AsyncIO
 ## 🛠️ Quick Start
 
 ### 1. Requirements
-- Python 3.11+ (recommended: 3.12)
-- PostgreSQL (e.g. Neon.tech) with Loglan LOD database schema.
+- Python 3.13+
+- Running `loglan_api` v2 instance (default: `https://api.logli.rutma.top`).
 
 ### 2. Environment Configuration
 Copy `.env.example` to `.env` and configure your settings:
@@ -40,7 +40,7 @@ cp .env.example .env
 Key environment variables:
 - `TELEGRAM_BOT_TOKEN`: Telegram bot token from @BotFather.
 - `TELEGRAM_ADMIN_ID`: Admin user ID for notifications.
-- `LOD_DATABASE_URL`: Async PostgreSQL URL (e.g. `postgresql+asyncpg://user:pass@host/dbname`).
+- `LOD_API_URL`: Base URL of `loglan_api` v2 (default: `https://api.logli.rutma.top`).
 - `WEBHOOK_SECRET`: Secret token for webhook verification.
 
 ### 3. Installation
